@@ -35,3 +35,6 @@ Solution:
 > - Work on Efficiency
 > - Train and validate on larger amounts of data
 > - Implement a basic UI or something easy to understand in the terminal 
+
+**Sources:**
+> - https://d2l.ai/chapter_recurrent-neural-networks/rnn.html
