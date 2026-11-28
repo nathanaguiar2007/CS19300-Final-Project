@@ -30,9 +30,24 @@ def create_training_examples(features, window_size):
 
 #Don't write anything below ts line
 def main():
-    data = get_stock_data("GOOGL")
-    features = prepare_features(data)
-    print(features[:5])  # Print the first 5 feature vectors
+   #I lowk want to implement a feature before training the RNN, which is to get the stock data for a given ticker symbol, prepare the features, and create training examples.
+   network = NeuralNetwork(inputSize=2, hiddenSize=5, outputSize=1)
+
+   while True:
+            ticker = input("Enter a stock ticker symbol (or 'exit' to quit): ")
+            if ticker.lower() == 'exit':
+                break
+            if ticker == "":
+                continue
+            data = get_stock_data(ticker)
+            if data.empty:
+                print(f"No data found for ticker symbol: {ticker}")
+                continue
+            features = prepare_features(data)
+            trainingExamples = create_training_examples(features, window_size=5)
+            print(f"Prepared {len(trainingExamples)} training examples for ticker symbol: {ticker}")
+            
+         
 
 
 if __name__ == "__main__":
