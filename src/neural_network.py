@@ -34,12 +34,13 @@ class NeuralNetwork:
 
     #Reading the hidden state and using the final one to make an output
     def forward(self, inputs):
-        hidden = self.forward_step(inputs, [0.0] * self.hiddenSize)
-        outputValues = MathFunctions.matrix_vector_product(self.weightsHiddenOutput, hidden)
-        outputValues = MathFunctions.vector_add(outputValues, self.biasesOutput)
-        output = []
-        for value in outputValues:
-            output.append(MathFunctions.tanh(value))
+        hidden = [0.0] * self.hiddenSize
+        for dailyInputs in sequence:
+            hidden = self.forward_step(dailyInputs, hidden)
+        OutputValues = MathFunctions.matrix_vector_product(self.weightsHiddenOutput, hidden)
+        output = MathFunctions.vector_add(OutputValues, self.biasesOutput)
         return output
+
+    
 
         
