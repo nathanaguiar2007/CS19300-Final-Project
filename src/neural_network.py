@@ -33,7 +33,7 @@ class NeuralNetwork:
         return hidden
 
     #Reading the hidden state and using the final one to make an output
-    def forward(self, inputs):
+    def forward(self, sequence):
         hidden = [0.0] * self.hiddenSize
         for dailyInputs in sequence:
             hidden = self.forward_step(dailyInputs, hidden)
