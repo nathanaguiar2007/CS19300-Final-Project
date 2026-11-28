@@ -38,3 +38,4 @@ Solution:
 
 **Sources:**
 > - https://d2l.ai/chapter_recurrent-neural-networks/rnn.html
+> - https://ranaroussi.github.io/yfinance/reference/index.html
