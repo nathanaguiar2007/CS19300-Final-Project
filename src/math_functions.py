@@ -94,11 +94,9 @@ class MathFunctions:
     #Matrix addition function; Adding gradients together for each weight
     def matrix_add(matrix_a, matrix_b):
         result = []
-
         for i in range(len(matrix_a)):
             row = MathFunctions.vector_add(matrix_a[i], matrix_b[i])
             result.append(row)
-
         return result
 
     #Gradient descent function; Updating a weight or bias using its gradient
