@@ -41,6 +41,35 @@ class NeuralNetwork:
         output = MathFunctions.vector_add(OutputValues, self.biasesOutput)
         return output
 
+    #Training Functions
+    #Training forward pass; Saving the hidden state after each day
+    def ForwardForTraining(self, sequence):
+        hidden = [0.0] * self.hiddenSize
+        hidden_states = [hidden]
+        for daily_inputs in sequence:
+            hidden = self.forward_step(daily_inputs, hidden)
+            hidden_states.append(hidden)
+        output = MathFunctions.matrix_vector_product(self.weightsHiddenOutput, hidden)
+        prediction = MathFunctions.vector_add(output, self.biasesOutput)
+        result = (prediction, hidden_states)
+        return result
+
+    #Training on one Example; Updating the weights and biases based on the error
+    def tradingOutputStep(self, sequence, target, learning_rate):
+        result = self.ForwardForTraining(sequence)
+        prediction = result[0][0]
+        hidden_states = result[1]
+        final_hidden = hidden_states[-1]
+        error = prediction - target
+        output_gradient = 2 * error
+        output_weights = self.weightsHiddenOutput[0]
+
+        for i in range(self.hiddenSize):
+            weight_gradient = output_gradient * final_hidden[i]
+            output_weights[i] -= learning_rate * weight_gradient
+        self.biasesOutput[0] -= learning_rate * output_gradient
+        result = error ** 2
+        return result
     
 
         
