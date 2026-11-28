@@ -1,4 +1,5 @@
 from neural_network import NeuralNetwork
+from main import create_training_examples
 
 #Test 1
 network = NeuralNetwork(inputSize=5, hiddenSize=10, outputSize=1)
