@@ -1,5 +1,5 @@
 import yfinance as yf
-from rnn import RNN
+from neural_network import NeuralNetwork
 
 #Get the stock data for a given ticker symbol
 def get_stock_data(ticker):
