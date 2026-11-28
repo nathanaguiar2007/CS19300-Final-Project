@@ -14,7 +14,7 @@ class MathFunctions:
     #Weighted Sum function; Giving the neurons a starting point
     @staticmethod
     def weighted_sum(biases, weights, inputs):
-        return MathFunctions.dot_product(inputs, weights) + bias
+        return MathFunctions.dot_product(inputs, weights) + biases
 
     #Hyperbolic activation function; making the function non-linear
     @staticmethod
@@ -92,6 +92,7 @@ class MathFunctions:
         return result
 
     #Matrix addition function; Adding gradients together for each weight
+    @staticmethod
     def matrix_add(matrix_a, matrix_b):
         result = []
         for i in range(len(matrix_a)):
