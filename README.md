@@ -39,3 +39,6 @@ Solution:
 **Sources:**
 > - https://d2l.ai/chapter_recurrent-neural-networks/rnn.html
 > - https://ranaroussi.github.io/yfinance/reference/index.html
+
+**Disclosures:**
+I did use Artificial Intelligence to help me understand the math, but I followed all the guidelines in the assignment and pasted the prompt into my chat before starting off our conversation
