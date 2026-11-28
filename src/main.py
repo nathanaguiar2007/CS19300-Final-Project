@@ -45,10 +45,17 @@ def main():
                 continue
             features = prepare_features(data)
             trainingExamples = create_training_examples(features, window_size=5)
-            print(f"Prepared {len(trainingExamples)} training examples for ticker symbol: {ticker}")
-            
+
+            #Output things, giving stock data and expected return for the next day, using the RNN to predict the next day's return based on the previous 5 days of data.
+            inputWindow = features[-5:]
+            predictedReturn = network.forward(inputWindow)[0]
+            latestClose = data["Close"].iloc[-1]
+            latestReturn = features[-1][0]
+            print(f"\nStock: {ticker}")
+            print(f"Latest close: {latestClose:.2f}")
+            print(f"Latest daily return: {latestReturn:+.2%}")
+            print(f"Prepared {len(trainingExamples)} training examples.")
+            print(f"Next-day predicted return (untrained): {predictedReturn:+.2%}\n")
          
-
-
 if __name__ == "__main__":
     main()
