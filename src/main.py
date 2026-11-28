@@ -18,10 +18,22 @@ def prepare_features(data):
         features.append([price_change, volume_change])
     return features
 
+#Creating training Examples; using previous days windows to predict the next days return
+def create_training_examples(features, window_size):
+    examples = []
+    for i in range(len(features) - window_size):
+        input_window = features[i:i + window_size]
+        target = features[i + window_size][0]  # Predicting the next day's price change
+        examples.append((input_window, target))
+    return examples
+
+
+#Don't write anything below ts line
 def main():
     data = get_stock_data("GOOGL")
     features = prepare_features(data)
     print(features[:5])  # Print the first 5 feature vectors
+
 
 if __name__ == "__main__":
     main()
