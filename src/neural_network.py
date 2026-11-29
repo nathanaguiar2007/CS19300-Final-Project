@@ -21,55 +21,54 @@ class NeuralNetwork:
         return [[random.uniform(-1, 1) for _ in range(cols)] for _ in range(rows)]
 
     #Mixing the current input with that of the previous hidden state
-    def forward_step(self, inputs, previousHidden):
-        inputValues = MathFunctions.matrix_vector_product(self.weightsInputHidden, inputs)
-        previousValues = MathFunctions.matrix_vector_product(self.weightsHiddenHidden, previousHidden)
-
-        combined = MathFunctions.vector_add(inputValues, previousValues)
-        combined = MathFunctions.vector_add(combined, self.biasesHidden)
+    def forwardStep(self, inputs, previousHidden):
+        inputValues = MathFunctions.matrix_vector_multiply(self.weightsInputHidden, inputs)
+        previousValues = MathFunctions.matrix_vector_multiply(self.weightsHiddenHidden, previousHidden)
         hidden = []
-        for value in combined:
-            hidden.append(MathFunctions.tanh(value))
+        for i in range(self.hiddenSize):
+            total = inputValues[i] + previousValues[i] + self.biasesHidden[i]
+            temp = MathFunctions.tanh(total)
+            hidden.append(temp)
         return hidden
 
     #Reading the hidden state and using the final one to make an output
     def forward(self, sequence):
         hidden = [0.0] * self.hiddenSize
-        for dailyInputs in sequence:
-            hidden = self.forward_step(dailyInputs, hidden)
-        OutputValues = MathFunctions.matrix_vector_product(self.weightsHiddenOutput, hidden)
-        output = MathFunctions.vector_add(OutputValues, self.biasesOutput)
-        return output
+        for inputs in sequence:
+            hidden = self.forwardStep(inputs, hidden)
+        outputValues = MathFunctions.matrix_vector_multiply(self.weightsHiddenOutput, hidden)
+        prediction = MathFunctions.vector_add(outputValues, self.biasesOutput)
+        return prediction
 
     #Training Functions
-    #Training forward pass; Saving the hidden state after each day
-    def ForwardForTraining(self, sequence):
+    #Training forward pass; saving each state for back propagation
+    def forwardForTraining(self, sequence):
         hidden = [0.0] * self.hiddenSize
-        hidden_states = [hidden]
-        for daily_inputs in sequence:
-            hidden = self.forward_step(daily_inputs, hidden)
-            hidden_states.append(hidden)
-        output = MathFunctions.matrix_vector_product(self.weightsHiddenOutput, hidden)
-        prediction = MathFunctions.vector_add(output, self.biasesOutput)
-        result = (prediction, hidden_states)
+        hiddenStates = [hidden]
+        for inputs in sequence:
+            hidden = self.forwardStep(inputs, hidden)
+            hiddenStates.append(hidden)
+        outputValues = MathFunctions.matrix_vector_product(self.weightsHiddenOutput, hidden)
+        prediction = MathFunctions.vector_add(outputValues, self.biasesOutput)
+        result = prediction, hiddenStates
         return result
 
     #Training on one Example; Updating the weights and biases based on the error
-    def tradingOutputStep(self, sequence, target, learning_rate):
-        result = self.ForwardForTraining(sequence)
-        prediction = result[0][0]
-        hidden_states = result[1]
-        final_hidden = hidden_states[-1]
+    def trainingOutputStep(self, sequence, target, learningRate):
+        result = self.forwardForTraining(sequence)
+        predictions = result[0]
+        hiddenStates = result[1]
+        prediction = predictions[0]
+        finalHidden = hiddenStates[-1]
         error = prediction - target
-        output_gradient = 2 * error
-        output_weights = self.weightsHiddenOutput[0]
-
-        for i in range(self.hiddenSize):
-            weight_gradient = output_gradient * final_hidden[i]
-            output_weights[i] -= learning_rate * weight_gradient
-        self.biasesOutput[0] -= learning_rate * output_gradient
-        result = error ** 2
-        return result
-    
+        OutputGradient = 2 * error
+        outputWeights = self.weightsHiddenOutput[0]
+        for i in range(self.outputSize):
+            weightGradient = outputGradient * finalHidden[i]
+            weightChange = learningRate * weightGradient
+            outputWeights[i] -= weightChange
+        self.biasesOutput[0] -= learningRate * outputGradient
+        loss = error ** 2
+        return loss
 
         
