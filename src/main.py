@@ -28,10 +28,10 @@ def create_training_examples(features, window_size):
 
 #Don't write anything below ts line other than main
 def main():
-   #I lowk want to implement a feature before training the RNN, which is to get the stock data for a given ticker symbol, prepare the features, and create training examples.
-   network = NeuralNetwork(inputSize=2, hiddenSize=5, outputSize=1)
-
-   while True:
+    #I lowk want to implement a feature before training the RNN, which is to get the stock data for a given ticker symbol, prepare the features, and create training examples.
+    network = NeuralNetwork(inputSize=2, hiddenSize=5, outputSize=1)
+    days = 5
+    while True:
             ticker = input("Enter a stock ticker symbol (or 'exit' to quit): ")
             if ticker.lower() == 'exit':
                 break
