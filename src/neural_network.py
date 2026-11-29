@@ -22,8 +22,8 @@ class NeuralNetwork:
 
     #Mixing the current input with that of the previous hidden state
     def forwardStep(self, inputs, previousHidden):
-        inputValues = MathFunctions.matrix_vector_multiply(self.weightsInputHidden, inputs)
-        previousValues = MathFunctions.matrix_vector_multiply(self.weightsHiddenHidden, previousHidden)
+        inputValues = MathFunctions.matrix_vector_product(self.weightsInputHidden, inputs)
+        previousValues = MathFunctions.matrix_vector_product(self.weightsHiddenHidden, previousHidden)
         hidden = []
         for i in range(self.hiddenSize):
             total = inputValues[i] + previousValues[i] + self.biasesHidden[i]
@@ -36,7 +36,7 @@ class NeuralNetwork:
         hidden = [0.0] * self.hiddenSize
         for inputs in sequence:
             hidden = self.forwardStep(inputs, hidden)
-        outputValues = MathFunctions.matrix_vector_multiply(self.weightsHiddenOutput, hidden)
+        outputValues = MathFunctions.matrix_vector_product(self.weightsHiddenOutput, hidden)
         prediction = MathFunctions.vector_add(outputValues, self.biasesOutput)
         return prediction
 
