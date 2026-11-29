@@ -33,7 +33,7 @@ Solution:
 > - Develop Nodes and any raw neural network functions I may need, such as softmax
 > - Assemble Neural Network
 > - Work on Efficiency
-> - Train and validate on larger amounts of data
+> - Assign Random weights to model
 > - Implement a basic UI or something easy to understand in the terminal 
 
 **Sources:**
