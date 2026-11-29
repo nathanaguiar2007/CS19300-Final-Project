@@ -1,11 +1,13 @@
 import yfinance as yf
 from neural_network import NeuralNetwork
 
+#Getting stock data of a certain ticker, free mah boi jensen
 def get_stock_data(ticker):
     stock = yf.Ticker(ticker)
     data = stock.history(period="1y")
     return data
 
+#preparing all the features for the rnn unput
 def prepare_features(data):
     daily_changes = data[["Close", "Volume"]].pct_change().dropna()
     features =[]
@@ -16,6 +18,7 @@ def prepare_features(data):
         features.append([price, volume])
     return features
 
+#Gathering data 1 day at a time and returning a list of the examples
 def create_training_examples(features, window_size):
     examples = []
     for i in range(len(features) - window_size):
