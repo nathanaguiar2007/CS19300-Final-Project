@@ -73,11 +73,16 @@ class MathFunctions:
         result = []
         if len(matrix) == 0:
             return result
-        for column in range(len(matrix[0])):
-            new_row = []
-            for row in range(len(matrix)):
-                new_row.append(matrix[row][column])
-            result.append(new_row)
+        rows = len(matrix)
+        cols = len(matrix[0])
+        for col in range(cols):
+            row = []
+            for i in range(rows):
+                row.append(0)
+            result.append(row)
+        for i in range(rows):
+            for j in range(cols):
+                result[j][i] = matrix[i][j]
         return result
 
     #Outer product function; Finding the gradient for each weight
@@ -87,7 +92,8 @@ class MathFunctions:
         for i in range(len(vector_a)):
             row = []
             for j in range(len(vector_b)):
-                row.append(vector_a[i] * vector_b[j])
+                value = vector_a[i] * vector_b[j]
+                row.append(value)
             result.append(row)
         return result
 
@@ -96,12 +102,17 @@ class MathFunctions:
     def matrix_add(matrix_a, matrix_b):
         result = []
         for i in range(len(matrix_a)):
-            row = MathFunctions.vector_add(matrix_a[i], matrix_b[i])
+            row = []
+            for j in range(len(matrix_a[i])):
+                total = matrix_a[i][j] + matrix_b[i][j]
+                row.append(total)
             result.append(row)
         return result
 
     #Gradient descent function; Updating a weight or bias using its gradient
     @staticmethod
     def gradient_descent_step(value, gradient, learning_rate):
-        return value - learning_rate * gradient
+        change = learning_rate * gradient
+        new_value = value - change
+        return new_value
     
